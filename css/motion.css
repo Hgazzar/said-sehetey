@@ -1,0 +1,181 @@
+/* Showit Spark–style motion: scroll reveals, hero sequence, micro-interactions */
+
+:root {
+    --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --motion-duration: 0.9s;
+    --motion-distance: 48px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .reveal {
+        opacity: 0;
+        transform: translate3d(0, var(--motion-distance), 0);
+        transition:
+            opacity var(--motion-duration) var(--motion-ease),
+            transform var(--motion-duration) var(--motion-ease);
+        will-change: opacity, transform;
+    }
+
+    .reveal.reveal-scale {
+        transform: translate3d(0, var(--motion-distance), 0) scale(0.96);
+    }
+
+    .reveal.is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+
+    .reveal-scale.is-visible {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Hero — page load sequence */
+    .hero-section .hero-content > *,
+    .page-hero-content > * {
+        opacity: 0;
+        transform: translate3d(0, 32px, 0);
+        animation: sparkHeroIn 1s var(--motion-ease) forwards;
+    }
+
+    .hero-section .hero-content > *:nth-child(1),
+    .page-hero-content > *:nth-child(1) { animation-delay: 0.12s; }
+    .hero-section .hero-content > *:nth-child(2),
+    .page-hero-content > *:nth-child(2) { animation-delay: 0.28s; }
+    .hero-section .hero-content > *:nth-child(3),
+    .page-hero-content > *:nth-child(3) { animation-delay: 0.44s; }
+    .hero-section .hero-content > *:nth-child(4),
+    .page-hero-content > *:nth-child(4) { animation-delay: 0.58s; }
+
+    @keyframes sparkHeroIn {
+        to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+    }
+
+    /* Nav — scroll state */
+    .nav-header {
+        transition:
+            background 0.45s var(--motion-ease),
+            box-shadow 0.45s var(--motion-ease),
+            padding 0.45s var(--motion-ease),
+            backdrop-filter 0.45s var(--motion-ease);
+    }
+
+    .nav-header.is-scrolled {
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-header.is-scrolled .nav-inner {
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+    }
+
+    /* Cards & CTAs — Spark lift */
+    .project-card,
+    .gallery-item,
+    .feature-item {
+        transition: transform 0.5s var(--motion-ease), box-shadow 0.5s var(--motion-ease);
+    }
+
+    .project-card:hover,
+    .gallery-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .feature-item:hover {
+        transform: translateY(-4px);
+    }
+
+    .cta-btn {
+        transition:
+            background-color var(--transition),
+            border-color var(--transition),
+            transform 0.4s var(--motion-ease),
+            box-shadow 0.4s var(--motion-ease);
+    }
+
+    .cta-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 28px rgba(201, 169, 97, 0.35);
+    }
+
+    .cta-btn:active {
+        transform: translateY(-1px);
+    }
+
+    /* Stats counter glow when revealed */
+    .stat-box.is-visible h3 {
+        animation: sparkStatPop 0.7s var(--motion-ease);
+    }
+
+    @keyframes sparkStatPop {
+        0% { transform: scale(0.85); opacity: 0.5; }
+        60% { transform: scale(1.05); }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Filter bar */
+    .filter-btn {
+        transition:
+            background 0.35s var(--motion-ease),
+            color 0.35s var(--motion-ease),
+            transform 0.35s var(--motion-ease);
+    }
+
+    .filter-btn:hover:not(.active) {
+        transform: translateY(-2px);
+    }
+
+    /* Before/after block */
+    .before-after {
+        transition: box-shadow 0.6s var(--motion-ease);
+    }
+
+    .before-after.is-visible {
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Top bar slide down on load */
+    .top-bar {
+        animation: sparkSlideDown 0.8s var(--motion-ease) both;
+    }
+
+    @keyframes sparkSlideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-100%);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .logo img {
+        transition: height 0.45s var(--motion-ease), opacity 0.4s var(--motion-ease);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .hero-section .hero-content > *,
+    .page-hero-content > * {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+    }
+
+    .top-bar {
+        animation: none !important;
+    }
+}
